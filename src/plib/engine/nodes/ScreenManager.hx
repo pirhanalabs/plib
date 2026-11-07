@@ -248,49 +248,33 @@ class ScreenManager extends Node
 		applyingOperations = true;
 		operationScheduled = false;
 
-		var firstError:Dynamic = null;
-		var hasError:Bool = false;
 		var index = 0;
 
 		while (index < operations.length)
 		{
 			var operation = operations[index++];
 
-			try
+			switch (operation)
 			{
-				switch (operation)
-				{
-					case Push(screen):
-						applyPush(screen);
+				case Push(screen):
+					applyPush(screen);
 
-					case Pop:
-						applyPop();
+				case Pop:
+					applyPop();
 
-					case Replace(screen):
-						applyReplace(screen);
+				case Replace(screen):
+					applyReplace(screen);
 
-					case Change(screen):
-						applyChange(screen);
+				case Change(screen):
+					applyChange(screen);
 
-					case Clear:
-						applyClear();
-				}
-			}
-			catch (error)
-			{
-				if (!hasError)
-				{
-					hasError = true;
-					firstError = error;
-				}
+				case Clear:
+					applyClear();
 			}
 		}
 
 		operations.resize(0);
 		applyingOperations = false;
-
-		if (hasError)
-			throw firstError;
 	}
 
 	// ---- Operation Implementation ----
