@@ -21,6 +21,14 @@ class ScreenNode extends VisualNode
 	/** Default container for the screen's visual content. **/
 	public var content(default, null):Null<h2d.Layers>;
 
+	/** Shortcut for viewportMetrics. **/
+	private var vpm(get, never):ViewportMetrics;
+
+	inline function get_vpm()
+	{
+		return viewportMetrics;
+	}
+
 	public function new(?display:h2d.Object)
 	{
 		super(display);
