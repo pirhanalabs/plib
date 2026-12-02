@@ -16,6 +16,12 @@ class VisualNode extends Node
 		this.display = display == null ? new h2d.Object() : display;
 	}
 
+	public function setPosition(x:Float, y:Float)
+	{
+		this.x = x;
+		this.y = y;
+	}
+
 	inline function get_x():Float
 	{
 		return display.x;
