@@ -1,12 +1,19 @@
 {
 	"name": "plib",
-	"url" : "https://github.com/pirhanalabs/plib",
+	"url": "https://github.com/pirhanalabs/plib",
 	"license": "MIT",
-	"tags": ["Heaps","Hashlink","package","pirhana"],
+	"tags": [
+		"Heaps",
+		"Hashlink",
+		"package",
+		"pirhana"
+	],
 	"description": "Toolkit library for my personal use",
 	"version": "1.0.0",
 	"classPath": "src/",
 	"releasenote": "",
-	"contributors": ["pirhanalabs"],
+	"contributors": [
+		"pirhanalabs"
+	],
 	"dependencies": {}
 }

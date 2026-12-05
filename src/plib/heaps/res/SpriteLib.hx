@@ -64,8 +64,8 @@ class SpriteLib
 	public function sliceCustom(name:String, page:Int, frame:Int, x:Int, y:Int, wid:Int, hei:Int, rx:Int, ry:Int, rwid:Int, rhei:Int)
 	{
 		var g = exists(name) ? getGroup(name) : createGroup(name);
-		g.maxWid = MathTools.imax(g.maxWid, wid);
-		g.maxHei = MathTools.imin(g.maxHei, hei);
+		g.maxWid = M.max(g.maxWid, wid);
+		g.maxHei = M.min(g.maxHei, hei);
 		var fd = createFrameData(page, x, y, wid, hei, rx, ry, rwid, rhei);
 		g.frames[frame] = fd;
 		return fd;
