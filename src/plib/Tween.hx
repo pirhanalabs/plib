@@ -19,6 +19,14 @@ class Tween
 		return lerp(a, b, M.min(t * dt, 1));
 	}
 
+	/**
+		Plays a tween in two parts. 50% uses inFn, and the rest outFn.
+	**/
+	public static inline function lerpSpike(a:Float, b:Float, dt:Float, inFn:Float->Float, outFn:Float->Float)
+	{
+		return dt < 0.5 ? Tween.lerp(a, b, inFn(dt * 2)) : Tween.lerp(b, a, outFn((dt - 0.5) * 2));
+	}
+
 	/** 
 		Linearly interpolates with `t` clamped to `[0, 1]`. 
 	**/

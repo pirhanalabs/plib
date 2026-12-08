@@ -463,4 +463,20 @@ class M
 	{
 		return (-item_size * (num_items - 1) * 0.5) + (item_size * pos);
 	}
+
+	/**
+		Returns the scaling percent needed for a given `growth`.
+	**/
+	public static inline function growthScale(growth:Float, baseValue:Float):Float
+	{
+		return 1 + growth / baseValue;
+	}
+
+	/**
+		Same as growthScale, but using a starting and ending value instead.
+	**/
+	public static inline function growthScaleFromValues(start:Float, end:Float):Float
+	{
+		return growthScale(end - start, start);
+	}
 }

@@ -83,12 +83,15 @@ class MenuContainerNode extends VisualNode
 	{
 		if (!active || element == null || !element.canFocus())
 			return false;
+
 		var group = element.parent;
 		if (!Std.isOfType(group, MenuGroupNode))
 			return false;
+
 		var typedGroup:MenuGroupNode = cast group;
 		if (typedGroup.parent != this || !typedGroup.enabled)
 			return false;
+
 		if (focusedElement == element)
 			return true;
 
@@ -96,8 +99,10 @@ class MenuContainerNode extends VisualNode
 		focusedElement = element;
 		focusedGroup = typedGroup;
 		typedGroup.remember(element);
+
 		if (previous != null)
 			previous.setFocused(false);
+		
 		element.setFocused(true);
 		onFocusChanged.dispatch(element);
 		return true;
@@ -108,10 +113,14 @@ class MenuContainerNode extends VisualNode
 	{
 		if (!active)
 			return false;
+
 		direction = cardinalize(direction);
+
 		if (direction == Direction.Center)
 			return false;
+
 		validateFocus();
+
 		if (focusedElement == null && !focusFirstGroup())
 			return false;
 
