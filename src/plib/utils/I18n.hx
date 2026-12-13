@@ -1,11 +1,13 @@
 package plib.utils;
 
+import plib.types.Signal;
+
 class I18n
 {
 	public static var language:String = 'en';
 	public static var fallback:String = 'en';
 
-	public static final onLanguageChanged:plib.types.Signal<String> = new Signal();
+	public static final onLanguageChanged:Signal<String> = new Signal();
 
 	private static final translations:Map<String, String> = [];
 
