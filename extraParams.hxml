@@ -1,1 +1,1 @@
---macro plib.res.ResourceConfig.init()
+--macro plib.heaps.res.ResourceConfig.init()
