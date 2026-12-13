@@ -7,7 +7,7 @@ class IniResource extends Resource
 {
 	var data:IniDocument;
 
-	public function invalidate()
+	function invalidate()
 	{
 		data = null;
 	}

@@ -7,7 +7,7 @@ class CsvResource extends Resource
 {
 	var data:CsvTable;
 
-	public function invalidate()
+	function invalidate()
 	{
 		data = null;
 	}
