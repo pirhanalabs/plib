@@ -4,8 +4,8 @@ class ResourceConfig
 {
 	public static function init()
 	{
-		hxd.res.Config.addExtension("csv", "plib.res.CsvResource");
+		hxd.res.Config.addExtension("csv", "plib.heaps.res.CsvResource");
 
-		hxd.res.Config.addExtension("ini", "plib.res.IniResource");
+		hxd.res.Config.addExtension("ini", "plib.heaps.res.IniResource");
 	}
 }
