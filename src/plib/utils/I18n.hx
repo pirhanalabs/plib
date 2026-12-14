@@ -16,7 +16,7 @@ class I18n
 		var csv = Csv.parse(data);
 		translations.clear();
 
-		for (i in 1...csv.length)
+		for (i in 0...csv.length)
 		{
 			var row = csv.get(i);
 
