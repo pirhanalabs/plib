@@ -293,26 +293,26 @@ class ScreenManager extends Node
 
 		screen.attachToManager(this);
 
-		try
-		{
-			add(screen);
-			screens.push(screen);
-			screen.enterScreen();
-			if (isExternallyBlocked())
-				screen.coverScreen();
-		}
-		catch (error)
-		{
-			// restore the logical ownership if structural attachment failed.
-			@:privateAccess screen.manager = null;
+		// try
+		// {
+		add(screen);
+		screens.push(screen);
+		screen.enterScreen();
+		if (isExternallyBlocked())
+			screen.coverScreen();
+		// }
+		// catch (error)
+		// {
+		// 	// restore the logical ownership if structural attachment failed.
+		// 	@:privateAccess screen.manager = null;
 
-			if (previous != null && !isExternallyBlocked())
-				previous.revealScreen();
-			if (activatesBlocking)
-				deactivateBlocking();
+		// 	if (previous != null && !isExternallyBlocked())
+		// 		previous.revealScreen();
+		// 	if (activatesBlocking)
+		// 		deactivateBlocking();
 
-			throw error;
-		}
+		// 	throw error;
+		// }
 	}
 
 	private function applyPop()
