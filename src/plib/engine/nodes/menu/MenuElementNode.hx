@@ -14,8 +14,7 @@ class MenuElementNode extends VisualNode
 
 	private var useCallback:Null<MenuElementNode->Bool>;
 
-	/** Private prevents direct construction while remaining available to subclasses. **/
-	private function new(?display:h2d.Object, ?useCallback:MenuElementNode->Bool)
+	public function new(?display:h2d.Object, ?useCallback:MenuElementNode->Bool)
 	{
 		super(display);
 		this.useCallback = useCallback;
