@@ -3,7 +3,7 @@ package plib.engine.nodes.menu;
 import plib.engine.nodes.VisualNode;
 
 /** Base visual node for one focusable menu element. Subclass it for real controls. **/
-abstract class MenuElementNode extends VisualNode
+class MenuElementNode extends VisualNode
 {
 	public final interactive:h2d.Interactive;
 	public var enabled(default, set):Bool = true;
