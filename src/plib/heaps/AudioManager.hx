@@ -10,7 +10,8 @@ class AudioManager
 		{
 			music = to.play(true);
 			music.volume = 0;
-			music.onEnd = onEnd;
+			if (onEnd != null)
+				music.onEnd = onEnd;
 
 			if (fadeTime == 0)
 			{
@@ -36,7 +37,8 @@ class AudioManager
 		{
 			old.stop();
 			music = to.play(true);
-			music.onEnd = onEnd;
+			if (onEnd != null)
+				music.onEnd = onEnd;
 			music.fadeTo(1, fadeTime * 0.5, null);
 		});
 	}
