@@ -4,12 +4,14 @@ class AudioManager
 {
 	public static var music:hxd.snd.Channel;
 
-	public static function changeMusic(to:hxd.res.Sound, fadeTime:Float)
+	public static function changeMusic(to:hxd.res.Sound, ?onEnd:Void->Void, fadeTime:Float)
 	{
 		if (music == null)
 		{
 			music = to.play(true);
 			music.volume = 0;
+			music.onEnd = onEnd;
+
 			if (fadeTime == 0)
 			{
 				music.volume = 1;
@@ -32,8 +34,19 @@ class AudioManager
 
 		old.fadeTo(0, fadeTime * 0.5, function()
 		{
+			old.stop();
 			music = to.play(true);
+			music.onEnd = onEnd;
 			music.fadeTo(1, fadeTime * 0.5, null);
 		});
+	}
+
+	public static function stopMusic()
+	{
+		if (music != null)
+		{
+			music.stop();
+			music = null;
+		}
 	}
 }
